@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Iris Flower Prediction App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #eef2f3;
+    height: 100vh;
+    overflow-y: hidden;
+}
+
+header {
+    background-color: #2a6f97;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+section {
+    padding: 20px;
+    margin: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.buttonGroup {
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    position: relative;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.buttonGroup a {
+    text-decoration: none;
+}
+
+.buttonGroup button {
+    font-size: 1rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    border: 1px solid #2a6f97;
+    background-color: white;
+    color: #2a6f97;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buttonGroup button:hover {
+    background-color: #2a6f97;
+    color: white;
+}
+
+.iris-img {
+    width: 100vw;
+    z-index: -2;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0.2;
+}
+
+footer {
+    background-color: #2a6f97;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌸 Iris Flower Prediction App</h1>
+</header>
+
+<section>
+
+<h2>About</h2>
+
+<p>
+Welcome to the Iris Flower Prediction App — a machine learning system that
+predicts the species of an iris flower using its physical measurements.
+
+The model analyzes four important features:
+<b>Sepal Length, Sepal Width, Petal Length, and Petal Width</b>.
+Using these measurements, the trained machine learning model can classify
+the flower into one of three species:
+<b>Setosa, Versicolor, or Virginica</b>.
+</p>
+
+<p>
+This project demonstrates how machine learning classification algorithms
+can be used to analyze datasets and make accurate predictions.
+The model was trained using the famous Iris dataset and deployed
+as a web application using the Flask framework.
+</p>
+
+</section>
+
+<div class="buttonGroup">
+
+<a href="/predict"><button>Predict Flower Species</button></a>
+
+<a href="/contact"><button>Contact Us</button></a>
+
+<a href="/about"><button>About Project</button></a>
+
+<a href="/history"><button>Prediction History</button></a>
+
+<a href="/project"><button>Project Details</button></a>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Iris_versicolor_3.jpg" 
+alt="Iris flower" class="iris-img">
+
+</div>
+
+<footer>
+<p>&copy; 2026 Iris Flower Prediction System. Built with Flask and Machine Learning.</p>
+</footer>
+
+</body>
+</html>

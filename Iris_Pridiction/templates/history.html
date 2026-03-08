@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History - Iris Prediction App</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+<a class="navbar-brand" href="#">Iris Prediction App</a>
+
+<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav ml-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/about">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/contact">Contact</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/project">Project</a>
+</li>
+
+<li class="nav-item active">
+<a class="nav-link" href="/history">History</a>
+</li>
+
+</ul>
+
+</div>
+
+</nav>
+
+
+<!-- Page Content -->
+<div class="container mt-5">
+
+<h1 class="text-center mb-4">Iris Prediction History</h1>
+
+<p class="text-center">Below is the history of predictions made using the Iris flower classification model.</p>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped">
+
+<thead class="thead-dark">
+
+<tr>
+
+<th>Sepal Length</th>
+<th>Sepal Width</th>
+<th>Petal Length</th>
+<th>Petal Width</th>
+<th>Prediction</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for prediction in historical_data %}
+
+<tr>
+
+<td>{{ prediction[0] }}</td>
+<td>{{ prediction[1] }}</td>
+<td>{{ prediction[2] }}</td>
+<td>{{ prediction[3] }}</td>
+
+<td>
+
+{% if prediction[4] == 0 %}
+<span class="badge badge-success">Setosa</span>
+
+{% elif prediction[4] == 1 %}
+<span class="badge badge-primary">Versicolor</span>
+
+{% else %}
+<span class="badge badge-warning">Virginica</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+{% if not historical_data %}
+
+<div class="alert alert-info text-center">
+
+No prediction history available yet. Make some predictions to see them here!
+
+</div>
+
+{% endif %}
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>
